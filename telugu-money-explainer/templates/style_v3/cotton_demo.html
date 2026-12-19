@@ -1,0 +1,226 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gurajada&family=Ramabhadra&family=Kalam:wght@400;700&family=Noto+Sans+Telugu:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+:root{--ink:#3a2716;--paper:#f2e7cf;--nb:#f7f0de;--red:#b8392c;--green:#2f6b3a;--leaf:#5f7f3e}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#2a1c12}
+#stage{position:absolute;inset:0;perspective:2200px;perspective-origin:50% 45%;overflow:hidden;
+  background:
+   radial-gradient(ellipse at 50% 40%,rgba(255,220,170,.18),transparent 60%),
+   repeating-linear-gradient(92deg,#5a3b24 0 14px,#634129 14px 22px,#563823 22px 40px,#6a462c 40px 47px),
+   #5a3b24}
+#cam{position:absolute;inset:0;transform-style:preserve-3d}
+.sheet{position:absolute;left:110px;top:60px;width:1700px;height:960px;border-radius:6px;transform-style:preserve-3d;
+  box-shadow:0 30px 60px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.3)}
+/* ---------- textbook page ---------- */
+#book{background:var(--paper);transform-origin:0 50%;backface-visibility:hidden;z-index:3}
+#book::before{content:"";position:absolute;inset:22px;border:3px double #8a6a44;border-radius:3px;pointer-events:none}
+#book .hdr{position:absolute;left:70px;right:70px;top:38px;display:flex;justify-content:space-between;font-family:Gurajada;font-size:40px;color:#7a5a38}
+#book .hdr b{font-family:Kalam;font-weight:700}
+#win{position:absolute;left:70px;top:105px;width:1560px;height:800px;overflow:hidden;border:3px solid #6d5233;border-radius:4px}
+#village{position:absolute;left:0;top:-60px;width:1900px}
+#woman{position:absolute;left:90px;bottom:-30px;height:560px}
+#farmer{position:absolute;right:170px;bottom:-40px;height:640px;transform-origin:50% 100%}
+#crow{position:absolute;left:-60px;bottom:-60px;height:300px;width:auto}
+#crow2{position:absolute;left:1350px;bottom:-60px;height:300px;width:auto}
+#title{position:absolute;left:70px;top:60px}
+#title h1{font-family:Ramabhadra;font-weight:400;font-size:128px;color:var(--ink);line-height:1.05;text-shadow:0 2px 0 rgba(255,255,255,.35)}
+#title h2{font-family:"Noto Sans Telugu";font-weight:700;font-size:50px;color:#5a3d22;margin-top:6px}
+#title svg{position:absolute;left:0;top:250px}
+#tag{position:absolute;right:190px;top:-10px;transform-origin:50% 0}
+#tag .str{width:2px;height:95px;background:#6b4f33;margin:0 auto}
+#tag .card{background:#e9d6ae;border:2px solid #8a6a44;border-radius:10px;padding:10px 26px 4px;font-family:Gurajada;font-size:46px;color:var(--ink);box-shadow:0 8px 14px rgba(0,0,0,.25);position:relative}
+#tag .card::before{content:"";position:absolute;left:50%;top:-9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#2a1c12;border:3px solid #c9a46a}
+/* ---------- notebook ---------- */
+#nb{background:
+   linear-gradient(90deg,transparent 168px,#c9574b 168px 170px,transparent 170px 176px,#c9574b 176px 178px,transparent 178px),
+   repeating-linear-gradient(180deg,transparent 0 79px,rgba(110,85,60,.28) 79px 81px),
+   var(--nb);background-position:0 0,0 26px,0 0;z-index:1;overflow:hidden}
+#nb .holes{position:absolute;left:52px;top:60px;bottom:60px;width:34px;background:radial-gradient(circle,#4a3020 11px,transparent 12px) 0 0/34px 80px repeat-y;opacity:.85}
+#nb .head{position:absolute;left:220px;top:38px;font-family:Gurajada;font-size:72px;color:var(--ink)}
+.row{position:absolute;left:220px;width:1000px;height:80px;display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:4px}
+.row .l{font-family:Gurajada;font-size:64px;color:#2d2a4a;line-height:1}
+.row .r{font-family:Kalam;font-weight:700;font-size:62px;color:#2d2a4a;line-height:1}
+.row.tot .l,.row.tot .r{color:var(--red)}
+.rule2{position:absolute;left:220px;width:1000px;height:10px;border-top:3px solid var(--red);border-bottom:3px solid var(--red);transform-origin:0 50%}
+#nbfarmer{position:absolute;right:30px;bottom:0;height:700px;transform-origin:50% 100%;z-index:6}
+#dim{position:absolute;inset:0;background:#1d130b;opacity:0;border-radius:6px;z-index:5;pointer-events:none}
+/* ---------- phone ---------- */
+#phone{position:absolute;left:720px;top:90px;width:480px;height:930px;border-radius:62px;background:#1b1714;padding:16px;z-index:8;
+  box-shadow:0 50px 80px rgba(0,0,0,.55),inset 0 0 0 2px #4a403a}
+#scr{width:100%;height:100%;border-radius:48px;overflow:hidden;background:#e8dccb;position:relative}
+#scr .bar{height:150px;background:#22604a;padding:60px 26px 0;display:flex;gap:16px;align-items:center}
+#scr .av{width:60px;height:60px;border-radius:50%;background:#f4efe4 url(a/cottonrow.png) 30% 40%/600px;border:2px solid #cfe3d6}
+#scr .nm{font-family:"Noto Sans Telugu";font-weight:700;font-size:25px;color:#fff;line-height:1.25}
+#scr .nm small{display:block;font-weight:500;font-size:19px;opacity:.75}
+.bub{position:absolute;max-width:380px;padding:14px 20px 10px;border-radius:20px;font-family:"Noto Sans Telugu";color:#1f1a14;box-shadow:0 2px 3px rgba(0,0,0,.12)}
+.bub.in{left:22px;background:#fffdf8;border-top-left-radius:4px}
+.bub.out{right:22px;background:#d3ecbf;border-top-right-radius:4px}
+.bub .t{font-size:26px;font-weight:500}
+.bub .n{font-family:Kalam;font-weight:700;font-size:58px;line-height:1.05;color:#1f5a3a}
+.bub .n small{font-family:"Noto Sans Telugu";font-size:24px;color:#4a4036;font-weight:700}
+.bub .tm{font-family:Kalam;font-size:18px;color:#8a7f72;text-align:right}
+#calc{position:absolute;left:22px;right:22px;bottom:30px;background:#201b17;border-radius:26px;padding:20px 26px;color:#f3ead9}
+#calc .e{font-family:Kalam;font-size:40px;color:#bfb3a2;text-align:right}
+#calc .res{font-family:Kalam;font-weight:700;font-size:84px;text-align:right;color:#9fd79b;line-height:1}
+#calc .k{font-family:"Noto Sans Telugu";font-size:20px;font-weight:700;color:#bfb3a2}
+/* ---------- money ---------- */
+#money{position:absolute;left:180px;top:330px;width:500px;height:560px;z-index:6}
+.note{position:absolute;left:30px;width:440px;height:200px;border-radius:8px;
+  background:linear-gradient(115deg,#bdb8a2,#a9a58c 55%,#b8b39b);border:2px solid #7d7963;box-shadow:0 3px 5px rgba(0,0,0,.28)}
+.note::before{content:"";position:absolute;left:24px;top:24px;width:150px;height:150px;border-radius:50%;border:3px solid rgba(80,76,60,.35);background:radial-gradient(circle,rgba(255,255,255,.3),transparent 70%)}
+.note::after{content:"₹500";position:absolute;right:26px;bottom:14px;font-family:Kalam;font-weight:700;font-size:64px;color:#4c4a3a}
+.note i{position:absolute;left:200px;top:30px;width:150px;height:10px;background:rgba(76,74,58,.3);border-radius:5px;box-shadow:0 22px 0 rgba(76,74,58,.22),0 44px 0 rgba(76,74,58,.18)}
+#mlab{position:absolute;left:210px;top:240px;z-index:7;font-family:Gurajada;font-size:62px;color:#fff3dd;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#mlab b{font-family:Kalam;font-weight:700}
+#cost{position:absolute;left:760px;top:420px;z-index:7;font-family:Kalam;font-weight:700;font-size:70px;color:#ff8f7a;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+#cost span{font-family:Gurajada;font-weight:400;font-size:62px;color:#ffd9cf}
+#res{position:absolute;left:740px;top:520px;z-index:7}
+#res .k{font-family:Ramabhadra;font-size:70px;color:#fff3dd;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+#res .v{font-family:Kalam;font-weight:700;font-size:150px;line-height:1;color:#b7f0a0;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+#res .s{font-family:"Noto Sans Telugu";font-weight:700;font-size:26px;color:#e6d6bd;opacity:.85;margin-top:40px}
+#res svg{position:absolute;left:0;top:232px}
+/* ---------- finish ---------- */
+#grain{position:absolute;inset:-60px;z-index:50;pointer-events:none;opacity:.16;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 1.4 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+#vig{position:absolute;inset:0;z-index:51;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(20,10,4,.55) 100%)}
+</style></head><body>
+<div id="stage"><div id="cam">
+
+  <!-- NOTEBOOK (under the textbook page) -->
+  <div class="sheet" id="nb">
+    <div class="holes"></div>
+    <div class="head" id="nbhead">ఖర్చుల లెక్క · 1 ఎకరం పత్తి</div>
+    <div class="row" id="r1" style="top:186px"><span class="l">విత్తనాలు</span><span class="r">₹1,800</span></div>
+    <div class="row" id="r2" style="top:266px"><span class="l">దుక్కి + ఎరువులు</span><span class="r">₹9,500</span></div>
+    <div class="row" id="r3" style="top:346px"><span class="l">పురుగు మందులు</span><span class="r">₹6,200</span></div>
+    <div class="row" id="r4" style="top:426px"><span class="l">కూలీ + పత్తి తీత</span><span class="r">₹15,500</span></div>
+    <div class="rule2" id="rl" style="top:522px"></div>
+    <div class="row tot" id="r5" style="top:546px"><span class="l">మొత్తం ఖర్చు</span><span class="r" id="totv">₹33,000</span></div>
+    <svg id="circ1" width="460" height="170" style="position:absolute;left:860px;top:520px;overflow:visible">
+      <path pathLength="1" d="M40 95 C 30 30, 400 10, 430 70 C 455 130, 120 165, 50 120 C 20 100, 60 60, 110 50" fill="none" stroke="#b8392c" stroke-width="5" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <img id="nbfarmer" src="a/farmer.png">
+    <div id="dim"></div>
+  </div>
+
+  <!-- TEXTBOOK PAGE -->
+  <div class="sheet" id="book">
+    <div class="hdr"><span>పాఠం 7 · మన పల్లె – మన పంట</span><b>42</b></div>
+    <div id="win">
+      <img id="village" src="a/village.jpg">
+      <img id="woman" src="a/woman.png">
+      <img id="farmer" src="a/farmer.png">
+      <img id="crow" src="a/cottonrow.png"><img id="crow2" src="a/cottonrow.png">
+      <div id="title">
+        <h1 id="t1">1 ఎకరం పత్తి</h1>
+        <h2 id="t2">రైతు చేతికి నిజంగా మిగిలేది ఎంత?</h2>
+        <svg width="760" height="40"><path id="ul" pathLength="1" d="M6 22 C 160 6, 420 34, 750 14" fill="none" stroke="#b8392c" stroke-width="7" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+      </div>
+      <div id="tag"><div class="str"></div><div class="card">రాములు · ఆదిలాబాద్</div></div>
+    </div>
+  </div>
+
+  <!-- PHONE -->
+  <div id="phone"><div id="scr">
+    <div class="bar"><div class="av"></div><div class="nm">మార్కెట్ యార్డ్ · ఆదిలాబాద్<small>online</small></div></div>
+    <div class="bub in" id="b1" style="top:180px"><div class="t">ఈ రోజు పత్తి ధర</div><div class="n">₹7,710 <small>/ క్వింటాల్</small></div><div class="tm">10:42</div></div>
+    <div class="bub out" id="b2" style="top:380px"><div class="t">మా దిగుబడి <b style="font-family:Kalam;font-size:34px">9</b> క్వింటాళ్లు</div><div class="tm">10:43 ✓✓</div></div>
+    <div id="calc"><div class="k">ఆదాయం</div><div class="e">9 × ₹7,710</div><div class="res" id="calcv">₹69,390</div></div>
+  </div></div>
+
+  <!-- MONEY -->
+  <div id="money"></div>
+  <div id="mlab">ఆదాయం <b id="mlabv">₹69,390</b></div>
+  <div id="cost"><span>ఖర్చు</span> − ₹33,000</div>
+  <div id="res"><div class="k">రైతుకి మిగిలేది</div><div class="v" id="resv">₹36,390</div>
+    <svg width="520" height="40" style="overflow:visible"><path id="circ2" pathLength="1" d="M6 18 C 140 4, 330 30, 500 10 M40 34 C 180 22, 330 40, 470 28" fill="none" stroke="#e0503e" stroke-width="7" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div class="s">అంచనా · డెమో లెక్కలు (ధర, దిగుబడి మారవచ్చు)</div></div>
+
+</div>
+<div id="grain"></div><div id="vig"></div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const EO = "cubic-bezier(.2,.8,.2,1)", BK = "cubic-bezier(.34,1.56,.64,1)", IO = "cubic-bezier(.65,0,.35,1)";
+const A = (el, kf, t, d, ease = EO, fill = "both") => { const a = (typeof el === "string" ? $(el) : el).animate(kf, { delay: t * 1000, duration: d * 1000, easing: ease, fill }); a.pause(); return a; };
+const counters = [];
+const C = (el, from, to, t, d) => counters.push({ el: $(el), from, to, t, d, suf: "" });
+const fmt = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const ease = x => 1 - Math.pow(1 - x, 3);
+
+// ---- camera: tilted textbook flattens, gentle push, then settles on notebook
+A("#cam", [{ transform: "translate3d(0,40px,-120px) rotateX(14deg) rotateZ(-3deg)" }, { transform: "translate3d(0,0,0) rotateX(0deg) rotateZ(-.6deg) scale(1.03)" }], 0, 3.4, EO);
+A("#cam", [{ transform: "translate3d(0,0,0) rotateX(0deg) rotateZ(-.6deg) scale(1.03)" }, { transform: "translate3d(-20px,-10px,0) rotateX(0deg) rotateZ(.4deg) scale(1.07)" }], 3.4, 5, "linear", "forwards");
+A("#cam", [{ transform: "translate3d(-20px,-10px,0) rotateZ(.4deg) scale(1.07)" }, { transform: "translate3d(0,0,0) rotateZ(0deg) scale(1.0)" }], 8.4, .8, IO, "forwards");
+A("#cam", [{ transform: "translate3d(0,0,0) rotateZ(0deg) scale(1.0)" }, { transform: "translate3d(-30px,-20px,0) rotateZ(-.5deg) scale(1.06)" }], 9.2, 5.8, "linear", "forwards");
+
+// ---- S1 textbook: parallax layers + pop-up characters
+A("#village", [{ transform: "translateX(0) scale(1.04)" }, { transform: "translateX(-130px) scale(1.08)" }], 0, 4.4, "linear");
+A("#crow", [{ transform: "translateX(0)" }, { transform: "translateX(-260px)" }], 0, 4.4, "linear");
+A("#crow2", [{ transform: "translateX(0)" }, { transform: "translateX(-260px)" }], 0, 4.4, "linear");
+A("#woman", [{ transform: "translateX(-520px) rotate(-4deg)", opacity: 0 }, { transform: "translateX(0) rotate(0)", opacity: 1 }], .5, .9, BK);
+A("#woman", [{ transform: "translateX(0)" }, { transform: "translateX(-60px)" }], 1.4, 3, "linear", "forwards");
+A("#farmer", [{ transform: "perspective(900px) rotateX(-88deg)", opacity: 0 }, { transform: "perspective(900px) rotateX(0deg)", opacity: 1 }], 1.0, .85, BK);
+A("#farmer", [{ transform: "translateX(0)" }, { transform: "translateX(-90px)" }], 1.85, 2.6, "linear", "forwards");
+A("#t1", [{ clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% 0% -20% 0)" }], .35, .8, IO);
+A("#t2", [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], 1.15, .5);
+A("#ul", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 1.8, .55, IO);
+A("#tag", [{ transform: "translateY(-300px) rotate(0)" }, { transform: "translateY(0) rotate(-9deg)" }], 1.6, .5, EO);
+A("#tag", [{ transform: "rotate(-9deg)" }, { transform: "rotate(6deg)" }, { transform: "rotate(-3deg)" }, { transform: "rotate(1.5deg)" }, { transform: "rotate(0)" }], 2.1, 1.6, "ease-in-out", "forwards");
+// page turn
+A("#book", [{ transform: "translateZ(2px) rotateY(0deg)", filter: "brightness(1)" }, { transform: "translateZ(2px) rotateY(-112deg)", filter: "brightness(.55)" }], 3.75, .85, "cubic-bezier(.55,.05,.4,1)");
+
+// ---- S2 notebook: handwriting reveal
+const W = (sel, t, d = .5) => A(sel, [{ clipPath: "inset(-30% 100% -30% 0)" }, { clipPath: "inset(-30% 0% -30% 0)" }], t, d, "cubic-bezier(.4,.1,.6,1)");
+W("#nbhead", 4.35, .7);
+A("#nbfarmer", [{ transform: "translateY(720px) rotate(6deg)" }, { transform: "translateY(0) rotate(0)" }], 4.6, .8, BK);
+["#r1", "#r2", "#r3", "#r4"].forEach((s, i) => W(s, 5.0 + i * .55, .5));
+A("#rl", [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], 7.2, .4, IO);
+W("#r5 .l", 7.4, .35);
+A("#r5 .r", [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1)" }], 7.45, .4, BK);
+C("#totv", 0, 33000, 7.45, .8);
+A("#circ1 path", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 7.95, .5, IO);
+A("#nbfarmer", [{ transform: "rotate(0)" }, { transform: "rotate(-2deg) translateY(-6px)" }, { transform: "rotate(0)" }], 8.0, .6, "ease-in-out", "forwards");
+
+// ---- S3 phone
+A("#dim", [{ opacity: 0 }, { opacity: .6 }], 8.3, .5);
+A("#phone", [{ transform: "translateZ(300px) translateY(1000px) rotateX(38deg) rotateZ(10deg)" }, { transform: "translateZ(60px) translateY(0) rotateX(0) rotateZ(-3deg)" }], 8.35, .75, "cubic-bezier(.2,.9,.25,1.05)");
+A("#b1", [{ opacity: 0, transform: "translateY(20px) scale(.9)", transformOrigin: "0 0" }, { opacity: 1, transform: "none", transformOrigin: "0 0" }], 9.0, .35, BK);
+A("#b2", [{ opacity: 0, transform: "translateY(20px) scale(.9)", transformOrigin: "100% 0" }, { opacity: 1, transform: "none", transformOrigin: "100% 0" }], 9.6, .35, BK);
+A("#calc", [{ opacity: 0, transform: "translateY(60px)" }, { opacity: 1, transform: "none" }], 10.05, .4);
+C("#calcv", 0, 69390, 10.2, .9);
+A("#phone", [{ transform: "translateZ(60px) translateY(0) rotateX(0) rotateZ(-3deg)" }, { transform: "translateZ(60px) translate(2300px,700px) rotateZ(24deg)" }], 11.45, .55, "cubic-bezier(.6,0,.8,.4)", "forwards");
+
+// ---- S4 money on the notebook
+A("#dim", [{ opacity: .6 }, { opacity: .72 }], 11.5, .5, EO, "forwards");
+["#nbhead","#r1","#r2","#r3","#r4","#rl","#r5","#circ1"].forEach(s => A(s, [{ opacity: 1 }, { opacity: 0 }], 11.5, .45, EO, "forwards"));
+const money = $("#money");
+const N = 12, rot = [-3, 2, -1, 4, -2, 1, 3, -4, 2, -1, 3, -2];
+for (let i = 0; i < N; i++) {
+  const n = document.createElement("div"); n.className = "note"; n.innerHTML = "<i></i>";
+  n.style.top = (330 - i * 24) + "px"; n.style.zIndex = i; money.appendChild(n);
+  const r = rot[i];
+  A(n, [{ transform: `translateY(-1500px) rotate(${r * 4}deg)`, opacity: 1 }, { transform: `translateY(0) rotate(${r}deg)`, opacity: 1 }], 11.75 + i * .045, .4, "cubic-bezier(.3,1.25,.6,1)");
+  if (i >= 6) A(n, [{ transform: `translate(0,0) rotate(${r}deg)` }, { transform: `translate(${2100 + i * 30}px,${-260 + i * 20}px) rotate(${30 + i * 6}deg)` }], 12.9 + (N - 1 - i) * .06, .55, "cubic-bezier(.5,0,.75,.35)", "forwards");
+}
+A("#mlab", [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 1, transform: "none" }], 12.15, .35);
+C("#mlabv", 0, 69390, 12.15, .6);
+A("#mlab", [{ opacity: 1 }, { opacity: .45 }], 13.4, .3, EO, "forwards");
+A("#cost", [{ opacity: 0, transform: "translateX(-40px)" }, { opacity: 1, transform: "none" }], 12.85, .35, BK);
+A("#cost", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-30px)" }], 13.55, .35, EO, "forwards");
+A("#res", [{ opacity: 0, transform: "translateY(40px)" }, { opacity: 1, transform: "none" }], 13.55, .4, BK);
+C("#resv", 0, 36390, 13.6, .8);
+A("#circ2", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 14.3, .5, IO);
+A([...money.children].slice(0, 6).map(x => x)[5], [{ boxShadow: "0 3px 5px rgba(0,0,0,.28)" }, { boxShadow: "0 0 40px 8px rgba(183,240,160,.55)" }], 13.6, .5, EO, "forwards");
+
+const grain = $("#grain");
+window.at = t => {
+  for (const a of document.getAnimations()) a.currentTime = t * 1000;
+  for (const c of counters) { const x = Math.min(1, Math.max(0, (t - c.t) / c.d)); c.el.textContent = fmt(c.from + (c.to - c.from) * ease(x)); }
+  const f = Math.floor(t * 12); grain.style.transform = `translate(${(f * 37) % 60 - 30}px,${(f * 53) % 60 - 30}px)`;
+  // tiny handheld drift
+  $("#stage").style.perspectiveOrigin = `${50 + Math.sin(t * .9) * .6}% ${45 + Math.cos(t * .7) * .5}%`;
+};
+window.at(0);
+</script></body></html>
