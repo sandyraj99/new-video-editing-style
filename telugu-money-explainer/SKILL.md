@@ -299,6 +299,17 @@ The user's chosen look (reference: a Telugu land-price explainer they liked). Vo
 - Deterministic render: paused Web Animations + `window.at(t)`; stills contact sheet before the full render.
 - Retention rules stay: hook with a tie/twist, subscribe ask with a reason ~1:30, like/share at the biggest payoff.
 
+### 6.1 Cartoon Shorts 9:16 (learned on the goats-vs-Sonali Short, Dec 19 2026)
+
+Template: `templates/style_cartoon/short_goats_vs_chickens.html` (1080x1920, 71 s, 11 shots). Render with `render.mjs` (viewport 1080x1920), then mux the user's VO: `ffmpeg -f concat ... -i vo.wav -map 0:v -map 1:a -c:v copy -c:a aac -shortest`.
+- **Timing without word alignment:** `silencedetect=n=-35dB:d=0.25` gives sentence pauses; transcribe each pause-to-pause chunk with `segs_timing.ts` (gpt-4o-transcribe, Telugu) to map script lines to seconds. whisper-1 rejects `te`.
+- **Shot list = script beats:** hook (₹ counter card + 5 goats vs a hen flock + VS badge + farmer with "?") → "ఒకే పెట్టుబడి / ఒకే 4 నెలలు" check pills → close-up shock bust with shock lines + red pill → two result cards with counters (loser card dims) + stamp → farmer bubble "కోళ్లే బెస్ట్ కదా!" cut by an "ఆగండి!" stamp → trader + tempo drive-in with talking bubble → icon grid (1 icon = 10 birds) with sick birds crossed out + progress bar marker at break-even → seesaw (goats vs hens) levelling at the tie number, the extra bird drops in and tips it → goat on hanging scale + "?" → CTA cards (full video ↓, మేకలా? కోళ్లా? choice, comment, like → liked, subscribe → subscribed with a pointing hand).
+- Cut every 2–7 s; every shot has a slow 1.07 push-in; stamps slam (scale 2.6→1 in 0.18 s) plus a 0.3 s camera shake.
+- **Safe area:** keep text in x 40–1000, y 200–1650 (Shorts UI covers the bottom and right). Pills with long Telugu at 60px+ overflow 1080 px: keep them ≤ 50px or wrap; check every still.
+- Reuse the cast (ramulu*, trader*, bust_shock) from Storage; only new props per topic (goat, hen, sick hen, tempo, goat-on-scale ≈ $0.36).
+- Background for 9:16: a vertical farmyard (sky top half, dirt ground bottom third); blur it behind cards.
+- Emoji (💬 👍 👆) render fine in the headless browser.
+
 ## 6-alt. Editing style v3: "పల్లె పుస్తకం" textbook/notebook mix (secondary; use for a chapter or a special episode)
 
 The user replaced the dark-gold template (YouTube's "Inauthentic content / same template x100" risk). Voice (Roger), script rules, research and music stay the same; only the edit changes. Reference: `templates/style_v3/cotton_demo.html` (15 s cotton demo) + `render_v3.mjs`.

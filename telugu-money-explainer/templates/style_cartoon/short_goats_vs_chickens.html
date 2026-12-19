@@ -1,0 +1,246 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Baloo Tammudu 2",sans-serif;color:#2c1c10}
+.shot{position:absolute;inset:0;overflow:hidden;opacity:0}
+.cam{position:absolute;inset:0;transform-origin:50% 55%}
+.bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.bg.blur{filter:blur(4px) brightness(.95)}
+.ch{position:absolute;transform-origin:50% 100%}
+.ch img{position:absolute;left:0;top:0;height:100%}
+.ch img.alt{opacity:0}
+.abs{position:absolute}
+.card{position:absolute;background:#fffaf0;border:7px solid #2c1c10;border-radius:40px;box-shadow:0 12px 0 rgba(44,28,16,.22)}
+.pill{position:absolute;border:6px solid #2c1c10;border-radius:22px;font-weight:800;padding:12px 30px 2px;box-shadow:0 8px 0 rgba(0,0,0,.22);white-space:nowrap}
+.red{background:#d63c2f;color:#fff}.yel{background:#ffd23f}.grn{background:#3f9b4a;color:#fff}.wht{background:#fffaf0}
+.bub{position:absolute;background:#fffdf6;border:7px solid #2c1c10;border-radius:44px;padding:22px 40px 8px;font-weight:800;text-align:center;line-height:1.15;box-shadow:0 10px 0 rgba(44,28,16,.18)}
+.bub b{color:#d63c2f}
+.tail{position:absolute;width:70px;height:70px;background:#fffdf6;border-right:7px solid #2c1c10;border-bottom:7px solid #2c1c10}
+.q{position:absolute;font-weight:800;font-size:170px;color:#ffcf33;-webkit-text-stroke:8px #2c1c10;paint-order:stroke fill;line-height:1}
+.big{font-weight:800;line-height:1}
+.ln{position:absolute;width:14px;height:70px;background:#2c1c10;border-radius:7px}
+.hen{position:absolute;width:150px;height:150px}
+.hen img{position:absolute;inset:0;width:100%}
+.hen .x{position:absolute;inset:10px;opacity:0}
+.stamp{position:absolute;font-weight:800;color:#d63c2f;border:12px solid #d63c2f;border-radius:24px;padding:22px 44px 4px;background:rgba(255,250,240,.95);white-space:nowrap}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:50}
+.cnt{font-variant-numeric:tabular-nums}
+</style></head><body>
+
+<!-- S1 HOOK 0–7.7 -->
+<div class="shot" id="s1"><div class="cam" id="c1">
+  <img class="bg" src="a/bg.jpg">
+  <div class="card" id="money1" style="left:190px;top:170px;width:700px;height:250px;text-align:center;padding-top:30px">
+    <div style="font-size:52px;font-weight:700">మీ చేతిలో</div><div class="big cnt" id="m44" style="font-size:130px;color:#2f7d3a">₹44,000</div></div>
+  <div id="goats" class="abs" style="left:0;top:560px;width:540px;height:560px"></div>
+  <div class="pill yel" id="gl" style="left:40px;top:1070px;font-size:40px">5 మేక పిల్లలు</div>
+  <div id="hens1" class="abs" style="left:540px;top:520px;width:540px;height:600px"></div>
+  <div class="pill yel" id="hl" style="left:548px;top:1070px;font-size:36px">200 సోనాలి కోడి పిల్లలు</div>
+  <div class="pill red" id="vs" style="left:470px;top:760px;font-size:80px;padding:16px 24px 0;border-radius:50%">VS</div>
+  <div class="pill wht" id="m4" style="left:320px;top:470px;font-size:48px">4 నెలల్లో ఏది?</div>
+  <div class="ch" id="ram1" style="left:290px;top:1150px;width:500px;height:750px"><img src="a/ramulu.png"><img class="alt" id="ram1b" src="a/ramulu_blink.png" style="clip-path:inset(0 0 66% 0)"></div>
+  <div class="q" id="q1a" style="left:180px;top:1180px">?</div><div class="q" id="q1b" style="left:790px;top:1220px;font-size:140px">?</div>
+</div></div>
+
+<!-- S2 SAME 7.7–10.1 -->
+<div class="shot" id="s2"><div class="cam" id="c2">
+  <img class="bg blur" src="a/bg.jpg">
+  <div class="card" style="left:140px;top:360px;width:800px;height:900px"></div>
+  <div class="abs" style="left:140px;top:420px;width:800px;text-align:center;font-size:64px;font-weight:800">ఒకే లెక్క</div>
+  <div class="pill grn" id="p1" style="left:220px;top:600px;font-size:66px">✓ ఒకే పెట్టుబడి</div>
+  <div class="pill grn" id="p2" style="left:220px;top:780px;font-size:66px">✓ ఒకే 4 నెలలు</div>
+  <div class="abs" id="eq" style="left:200px;top:960px;width:680px;display:flex;justify-content:space-between;align-items:center">
+    <img src="a/goat.png" style="width:250px"><span class="big" style="font-size:120px">=</span><img src="a/hen.png" style="width:230px"></div>
+</div></div>
+
+<!-- S2b SHOCK 10.1–12.1 -->
+<div class="shot" id="s2b"><div class="cam" id="c2b">
+  <img class="bg blur" src="a/bg.jpg">
+  <div id="lines"></div>
+  <div class="ch" id="bust" style="left:-120px;top:560px;width:1320px;height:1400px;transform-origin:50% 40%"><img src="a/bust_shock.png" style="left:-205px"></div>
+  <div class="pill red" id="shk" style="left:200px;top:330px;font-size:96px">షాక్ అవుతారు!</div>
+</div></div>
+
+<!-- S3 RESULT 12.1–20.0 -->
+<div class="shot" id="s3"><div class="cam" id="c3">
+  <img class="bg blur" src="a/bg.jpg">
+  <div class="card" id="gcard" style="left:70px;top:250px;width:940px;height:620px">
+    <img src="a/goat.png" style="position:absolute;left:30px;top:120px;width:330px">
+    <div class="abs" style="left:380px;top:60px;font-size:58px;font-weight:800">5 మేకల మీద<br>మిగిలింది</div>
+    <div class="abs big cnt" id="v43" style="left:370px;top:300px;font-size:140px;color:#8a6d55">₹4,300</div>
+    <div class="pill wht" id="keva" style="left:380px;top:450px;font-size:44px">కేవలం!</div></div>
+  <div class="card" id="hcard" style="left:70px;top:930px;width:940px;height:680px">
+    <img src="a/hen.png" style="position:absolute;left:40px;top:140px;width:300px">
+    <div class="abs" style="left:380px;top:60px;font-size:58px;font-weight:800">180 కోళ్లు అమ్మితే<br>మిగిలింది</div>
+    <div class="abs big cnt" id="v19" style="left:350px;top:310px;font-size:150px;color:#2f7d3a">₹19,000</div></div>
+  <div class="stamp" id="st3" style="left:330px;top:1520px;font-size:60px;transform:rotate(-6deg)">4 రెట్లు ఎక్కువ!</div>
+</div></div>
+
+<!-- S4 TWIST 20.0–24.6 -->
+<div class="shot" id="s4"><div class="cam" id="c4">
+  <img class="bg" src="a/bg.jpg">
+  <div class="ch" id="ram4" style="left:240px;top:900px;width:600px;height:900px"><img src="a/ramulu.png"><img class="alt" id="ram4t" src="a/ramulu_talk.png" style="clip-path:inset(0 0 66% 0)"><img class="alt" id="ram4b" src="a/ramulu_blink.png" style="clip-path:inset(0 0 66% 0)"></div>
+  <div class="bub" id="bub4" style="left:150px;top:420px;font-size:76px">అయితే <b>కోళ్లే</b><br>బెస్ట్ కదా!<div class="tail" style="left:330px;bottom:-42px;transform:rotate(45deg)"></div></div>
+  <div class="stamp" id="wait4" style="left:150px;top:300px;font-size:110px;transform:rotate(-7deg)">ఆగండి!</div>
+  <div class="pill yel" id="tw4" style="left:170px;top:700px;font-size:80px;transform:rotate(3deg)">అసలు ట్విస్ట్ ఇక్కడే!</div>
+</div></div>
+
+<!-- S5 TRADER 24.6–31.1 -->
+<div class="shot" id="s5"><div class="cam" id="c5">
+  <img class="bg" src="a/bg.jpg">
+  <div class="pill red" style="left:40px;top:220px;font-size:46px">అమ్మే రోజు</div>
+  <img id="tempo" src="a/tempo.png" style="position:absolute;left:300px;top:930px;width:780px">
+  <div class="ch" id="tr5" style="left:40px;top:1000px;width:560px;height:840px"><img src="a/trader.png"><img class="alt" id="tr5t" src="a/trader_talk.png" style="clip-path:inset(0 0 62% 0)"></div>
+  <div class="bub" id="bub5" style="left:60px;top:470px;font-size:72px">అన్నా, ఎన్ని కోళ్లు<br><b>రాసుకోను?</b><div class="tail" style="left:200px;bottom:-42px;transform:rotate(45deg)"></div></div>
+  <div class="card" id="cash5" style="left:560px;top:1340px;width:440px;height:200px;text-align:center;padding-top:30px"><div class="big" style="font-size:110px;color:#d63c2f">₹ ???</div></div>
+  <div class="pill yel" id="lbl5" style="left:180px;top:300px;font-size:54px">అసలు డబ్బు ఇక్కడే!</div>
+</div></div>
+
+<!-- S6 MORTALITY 31.1–38.1 -->
+<div class="shot" id="s6"><div class="cam" id="c6">
+  <img class="bg blur" src="a/bg.jpg">
+  <div class="card" style="left:50px;top:200px;width:980px;height:1400px"></div>
+  <div class="abs" id="h6t" style="left:50px;top:240px;width:980px;text-align:center;font-size:60px;font-weight:800">200 పిల్లల్లో జబ్బు వస్తే?</div>
+  <div class="abs" style="left:50px;top:330px;width:980px;text-align:center;font-size:34px;font-weight:600;color:#7a6656">1 బొమ్మ = 10 కోళ్లు</div>
+  <div id="grid" class="abs" style="left:110px;top:400px;width:860px;height:640px"></div>
+  <div class="abs" style="left:110px;top:1110px;width:860px;height:56px;border:6px solid #2c1c10;border-radius:28px;background:#efe6d6;overflow:hidden"><div id="bar6" style="height:100%;width:63%;background:#f0a83a;transform-origin:0 50%"></div></div>
+  <div class="abs" id="mk126" style="left:632px;top:1070px;width:8px;height:140px;background:#2c1c10"></div>
+  <div class="abs" id="lb126" style="left:150px;top:1230px;width:780px;text-align:center"><div style="font-size:52px;font-weight:800">పెట్టుబడి వెనక్కి రావాలంటే కనీసం</div><div class="big cnt" id="v126" style="font-size:170px;color:#d63c2f">126</div><div style="font-size:56px;font-weight:800">కోళ్లు అమ్మాలి</div></div>
+</div></div>
+
+<!-- S7 SEESAW 38.1–48.8 -->
+<div class="shot" id="s7"><div class="cam" id="c7">
+  <img class="bg" src="a/bg.jpg">
+  <div class="pill yel" id="t7" style="left:100px;top:220px;font-size:60px">బండిలో సరిగ్గా <span class="cnt" id="v138">138</span> కోళ్లు</div>
+  <div class="abs" id="plank" style="left:90px;top:1150px;width:900px;height:40px;background:#9a6332;border:7px solid #2c1c10;border-radius:14px;transform-origin:50% 50%">
+    <div class="abs" style="left:10px;bottom:30px;width:380px;height:260px"><img src="a/goat.png" style="position:absolute;left:0;bottom:0;width:190px"><img src="a/goat.png" style="position:absolute;left:110px;bottom:0;width:190px"><img src="a/goat.png" style="position:absolute;left:200px;bottom:0;width:190px"></div>
+    <div class="abs" id="hpile" style="right:10px;bottom:30px;width:400px;height:260px"><img src="a/hen.png" style="position:absolute;right:0;bottom:0;width:170px"><img src="a/hen.png" style="position:absolute;right:120px;bottom:0;width:170px"><img src="a/hen.png" style="position:absolute;right:230px;bottom:0;width:170px"><img src="a/hen.png" style="position:absolute;right:60px;bottom:90px;width:160px"><img src="a/hen.png" style="position:absolute;right:180px;bottom:90px;width:160px"></div>
+    <img id="h139" src="a/hen.png" style="position:absolute;right:120px;bottom:190px;width:170px">
+  </div>
+  <svg class="abs" style="left:440px;top:1180px" width="200" height="200"><path d="M100 8 L190 190 L10 190 Z" fill="#7a4a24" stroke="#2c1c10" stroke-width="8" stroke-linejoin="round"/></svg>
+  <div class="card" id="eq7" style="left:90px;top:400px;width:900px;height:330px;text-align:center;padding-top:30px">
+    <div style="font-size:56px;font-weight:800">మేకల లాభం <span style="color:#d63c2f">=</span> కోళ్ల లాభం</div>
+    <div class="big" style="font-size:130px;color:#2f7d3a">సమానం!</div></div>
+  <div class="pill red" id="n139" style="left:620px;top:780px;font-size:64px">139వ కోడి</div>
+  <div class="stamp" id="st7" style="left:90px;top:1450px;font-size:68px;transform:rotate(-5deg)">ఇక్కడే ఆట మారుతుంది!</div>
+</div></div>
+
+<!-- S8 CLIFF 48.8–57.9 -->
+<div class="shot" id="s8"><div class="cam" id="c8">
+  <img class="bg blur" src="a/bg.jpg">
+  <div class="pill red" style="left:40px;top:220px;font-size:52px">సంతలో</div>
+  <img id="gs" src="a/goatscale.png" style="position:absolute;left:190px;top:300px;width:700px">
+  <div class="pill yel" id="kg" style="left:110px;top:1000px;font-size:50px">బతికున్న బరువు · కిలో ₹500</div>
+  <div class="card" id="c19" style="left:110px;top:1180px;width:860px;height:300px;text-align:center;padding-top:30px">
+    <div style="font-size:54px;font-weight:800">180 కోళ్ల లాభాన్ని దాటగలవా?</div><div class="big" style="font-size:120px;color:#2f7d3a">₹19,000</div></div>
+  <div class="q" id="q8" style="left:840px;top:560px;font-size:220px">?</div>
+</div></div>
+<div class="shot" id="s8b"><div class="cam" id="c8b">
+  <img class="bg blur" src="a/bg.jpg">
+  <div class="ch" style="left:-120px;top:560px;width:1320px;height:1400px"><img src="a/bust_shock.png" style="left:-205px"></div>
+  <div class="pill yel" id="as8" style="left:130px;top:330px;font-size:76px">ఆ లెక్క వింటే ఆశ్చర్యం!</div>
+  <div class="q" id="q8a" style="left:90px;top:700px">?</div><div class="q" id="q8b" style="left:860px;top:640px">?</div>
+</div></div>
+
+<!-- S9 CTA 57.9–71.07 -->
+<div class="shot" id="s9"><div class="cam" id="c9">
+  <img class="bg blur" src="a/bg.jpg">
+  <div class="card" id="full" style="left:90px;top:230px;width:900px;height:520px;text-align:center;padding-top:26px">
+    <div style="font-size:56px;font-weight:800">ప్రతి రూపాయి లెక్కతో</div>
+    <div style="font-size:84px;font-weight:800;color:#d63c2f">పూర్తి వీడియో</div>
+    <div style="display:flex;justify-content:center;gap:40px;margin-top:6px"><img src="a/goat.png" style="width:150px"><img src="a/hen.png" style="width:140px"></div>
+    <div class="pill red" id="link" style="left:250px;top:420px;font-size:50px">కింద లింక్‌లో ↓</div></div>
+  <div class="abs" id="choice" style="left:90px;top:840px;width:900px;display:flex;justify-content:space-between">
+    <div class="card" style="position:relative;width:420px;height:400px;text-align:center"><img src="a/goat.png" style="width:280px;margin-top:20px"><div style="font-size:70px;font-weight:800">మేకలా?</div></div>
+    <div class="card" style="position:relative;width:420px;height:400px;text-align:center"><img src="a/hen.png" style="width:260px;margin-top:20px"><div style="font-size:70px;font-weight:800">కోళ్లా?</div></div></div>
+  <div class="pill wht" id="cmt" style="left:230px;top:1290px;font-size:58px">💬 కామెంట్‌లో చెప్పండి</div>
+  <div class="pill wht" id="like" style="left:110px;top:1440px;font-size:62px">👍 <span id="liket">లైక్</span></div>
+  <div class="pill red" id="sub" style="left:430px;top:1440px;font-size:54px"><span id="subt">సబ్‌స్క్రైబ్</span></div>
+  <div class="abs" id="hand" style="left:0;top:0;font-size:110px">👆</div>
+</div></div>
+<div id="flash"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const EO="cubic-bezier(.2,.8,.2,1)",BK="cubic-bezier(.34,1.6,.64,1)";
+const A=(el,kf,t,d,ease=EO,fill="both")=>{const a=(typeof el==="string"?$(el):el).animate(kf,{delay:t*1000,duration:d*1000,easing:ease,fill});a.pause();return a;};
+const pop=(s,t,d=.35)=>A(s,[{scale:"0",opacity:0},{scale:"1",opacity:1}],t,d,BK);
+const up=(s,t)=>A(s,[{translate:"0 80px",opacity:0},{translate:"0 0",opacity:1}],t,.4,BK);
+const slam=(s,t)=>{A(s,[{scale:"2.6",opacity:0},{scale:"1",opacity:1}],t,.18,"cubic-bezier(.5,0,.9,.6)");};
+const shake=(s,t)=>A(s,[{translate:"0 0"},{translate:"16px -12px"},{translate:"-14px 10px"},{translate:"8px -5px"},{translate:"0 0"}],t,.3,"linear","none");
+const bob=(s,t,n=1)=>A(s,[{translate:"0 0"},{translate:"0 -28px"},{translate:"0 0"}],t,.5,"ease-in-out","none");
+const push=(s,a,b,k=1.06)=>A(s,[{transform:"scale(1)"},{transform:`scale(${k})`}],a,b-a,"linear");
+const SH=[["#s1",0,7.7],["#s2",7.7,10.1],["#s2b",10.1,12.1],["#s3",12.1,20.0],["#s4",20.0,24.6],["#s5",24.6,31.1],["#s6",31.1,38.1],["#s7",38.1,48.8],["#s8",48.8,55.3],["#s8b",55.3,57.9],["#s9",57.9,71.2]];
+SH.forEach(([s,a,b])=>push(s.replace("#s","#c"),a,b,1.07));
+const counters=[];const C=(s,to,t,d,pre="₹",from=0)=>counters.push({el:$(s),to,from,t,d,pre});
+const talk=[],blinks=[];
+// S1
+pop("#money1",.15);C("#m44",44000,.3,1.0);
+const G=$("#goats");[[20,40],[260,60],[120,230],[330,250],[40,380]].forEach(([x,y],i)=>{const im=document.createElement("img");im.src="a/goat.png";im.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:220px`;G.appendChild(im);A(im,[{translate:"-600px 0",opacity:0},{translate:"0 0",opacity:1}],2.6+i*.22,.45,BK);});
+up("#gl",3.5);
+const H=$("#hens1");for(let i=0;i<14;i++){const im=document.createElement("img");im.src="a/hen.png";const x=40+(i%4)*115+(Math.floor(i/4)%2)*40,y=20+Math.floor(i/4)*130;im.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:150px`;H.appendChild(im);pop(im,4.7+i*.06,.3);}
+up("#hl",5.6);pop("#vs",4.3);A("#vs",[{rotate:"-8deg"},{rotate:"8deg"}],4.7,.4,"ease-in-out","none");
+pop("#m4",2.5);
+up("#ram1",.6);blinks.push(["#ram1b",1.6],["#ram1b",4.1],["#ram1b",6.9]);
+pop("#q1a",6.4);pop("#q1b",6.55);bob("#q1a",6.8);bob("#q1b",7.0);
+// S2
+up("#p1",7.85);up("#p2",8.7);pop("#eq",9.2);
+// S2b
+A("#bust",[{scale:".88",translate:"0 40px"},{scale:"1",translate:"0 0"}],10.1,.3,BK);
+const L=$("#lines");for(let i=0;i<9;i++){const d=document.createElement("div");d.className="ln";const ang=-70+i*17.5,a=(ang-90)*Math.PI/180;d.style.left=(540+Math.cos(a)*470-7)+"px";d.style.top=(1080+Math.sin(a)*470-70)+"px";d.style.transform=`rotate(${ang}deg)`;L.appendChild(d);A(d,[{opacity:0},{opacity:1}],10.15+i*.02,.15);}
+slam("#shk",10.4);shake("#c2b",10.58);
+// S3
+up("#gcard",12.2);C("#v43",4300,13.6,1.0);pop("#keva",14.6);
+up("#hcard",16.0);C("#v19",19000,18.4,1.1);A("#v19",[{scale:"1"},{scale:"1.12"},{scale:"1"}],19.5,.35,"ease-out","none");
+A("#gcard",[{opacity:1},{opacity:.55}],16.0,.4,EO,"forwards");
+slam("#st3",19.0);shake("#c3",19.18);
+// S4
+up("#ram4",20.0);pop("#bub4",20.1);talk.push(["#ram4t",20.1,22.0]);blinks.push(["#ram4b",22.6]);
+slam("#wait4",21.6);shake("#c4",21.78);A("#bub4",[{opacity:1},{opacity:0}],21.6,.15,EO,"forwards");
+slam("#tw4",23.0);shake("#c4",23.18);
+// S5
+A("#tempo",[{translate:"900px 0"},{translate:"0 0"}],24.6,1.2,"cubic-bezier(.2,.7,.3,1)");
+for(let k=0;k<5;k++)A("#tempo",[{rotate:"0deg"},{rotate:"-1deg"},{rotate:"0deg"}],24.6+k*.24,.24,"linear","none");
+A("#tr5",[{translate:"-650px 0"},{translate:"0 0"}],25.4,.9,EO);for(let k=0;k<4;k++)A("#tr5",[{scale:"1 1"},{scale:"1 .97"},{scale:"1 1"}],25.4+k*.22,.22,"linear","none");
+pop("#bub5",26.85);talk.push(["#tr5t",26.85,28.65]);
+pop("#cash5",29.0);slam("#lbl5",29.6);shake("#c5",29.78);A("#bub5",[{opacity:1},{opacity:0}],29.5,.2,EO,"forwards");
+// S6
+const GR=$("#grid");const dead=[17,19];for(let i=0;i<20;i++){const d=document.createElement("div");d.className="hen";d.style.left=(i%5)*172+"px";d.style.top=Math.floor(i/5)*160+"px";d.innerHTML=`<img src="a/hen.png"><img class="sick" src="a/sickhen.png" style="opacity:0"><svg class="x" viewBox="0 0 100 100"><path d="M15 15L85 85M85 15L15 85" stroke="#d63c2f" stroke-width="14" stroke-linecap="round"/></svg>`;GR.appendChild(d);pop(d,31.2+i*.035,.3);
+ if(dead.includes(i)){const k=dead.indexOf(i);A(d.children[0],[{opacity:1},{opacity:0}],32.4+k*.35,.2,EO,"forwards");A(d.children[1],[{opacity:0},{opacity:1}],32.4+k*.35,.2);A(d.children[2],[{opacity:0,scale:"2"},{opacity:1,scale:"1"}],33.0+k*.3,.2,BK);A(d,[{opacity:1},{opacity:.55}],33.6,.4,EO,"forwards");}}
+A("#bar6",[{transform:"scaleX(0)"},{transform:"scaleX(1)"}],34.3,1.4,"cubic-bezier(.4,0,.2,1)");
+pop("#mk126",35.6);up("#lb126",34.2);C("#v126",126,34.4,1.6,"");
+// S7
+up("#t7",38.2);C("#v138",138,38.6,1.8,"",100);
+A("#plank",[{rotate:"-9deg"},{rotate:"0deg"}],39.2,2.0,"cubic-bezier(.5,0,.3,1.3)");
+A("#plank",[{rotate:"0deg"},{rotate:"9deg"}],45.6,.6,"cubic-bezier(.5,0,.3,1.4)","forwards");
+A("#hpile",[{opacity:.5,scale:".7"},{opacity:1,scale:"1"}],38.6,1.8,EO);
+up("#eq7",41.4);A("#eq7",[{opacity:1},{opacity:0}],44.4,.3,EO,"forwards");
+A("#h139",[{translate:"200px -700px",opacity:0},{translate:"0 0",opacity:1}],45.1,.55,"cubic-bezier(.4,0,.6,1.3)");
+pop("#n139",44.8);slam("#st7",46.4);shake("#c7",46.58);
+// S8
+A("#gs",[{rotate:"-4deg"},{rotate:"4deg"},{rotate:"-2deg"},{rotate:"0deg"}],48.9,1.8,"ease-in-out");
+up("#kg",49.6);up("#c19",53.0);pop("#q8",54.0);bob("#q8",54.5);
+A("#as8",[{scale:"0",opacity:0},{scale:"1",opacity:1}],55.4,.35,BK);pop("#q8a",55.8);pop("#q8b",56.0);bob("#q8a",56.3);bob("#q8b",56.6);
+// S9
+up("#full",58.0);A("#link",[{translate:"0 0"},{translate:"0 18px"},{translate:"0 0"}],59.5,.6,"ease-in-out","none");A("#link",[{translate:"0 0"},{translate:"0 18px"},{translate:"0 0"}],60.6,.6,"ease-in-out","none");
+pop("#choice",62.1);A("#full",[{opacity:1},{opacity:.4}],62.1,.3,EO,"forwards");
+pop("#cmt",64.6);
+pop("#like",66.2);pop("#sub",67.2);
+A("#hand",[{translate:"700px 1700px",opacity:0},{translate:"270px 1490px",opacity:1}],67.6,.5,EO);
+A("#hand",[{translate:"270px 1490px"},{translate:"700px 1490px"}],68.9,.45,EO,"forwards");
+A("#like",[{scale:"1"},{scale:"1.15"},{scale:"1"}],68.1,.3,"ease-out","none");
+A("#sub",[{scale:"1"},{scale:"1.15"},{scale:"1"}],69.45,.3,"ease-out","none");
+const labels=[["#liket","లైక్","లైక్ ✓",68.15],["#subt","సబ్‌స్క్రైబ్","సబ్‌స్క్రైబ్డ్ ✓",69.5]];
+window.at=t=>{
+  for(const a of document.getAnimations())a.currentTime=t*1000;
+  for(const [s,a,b] of SH)$(s).style.opacity=(t>=a&&t<b)?1:0;
+  for(const [s,a,b] of talk)$(s).style.opacity=(t>=a&&t<b&&Math.floor(t*9)%3!==2&&Math.floor(t*9.7)%5!==0)?1:0;
+  const bs=new Set(blinks.map(b=>b[0]));for(const s of bs)$(s).style.opacity=blinks.some(([x,a])=>x===s&&t>=a&&t<a+.12)?1:0;
+  for(const c of counters){const x=Math.min(1,Math.max(0,(t-c.t)/c.d));c.el.textContent=c.pre+Math.round(c.from+(c.to-c.from)*(1-Math.pow(1-x,3))).toLocaleString("en-IN");}
+  for(const [s,a,b,tt] of labels)$(s).textContent=t>=tt?b:a;
+  $("#sub").style.background=t>=69.5?"#6f6a64":"";
+};
+window.at(0);
+</script></body></html>
