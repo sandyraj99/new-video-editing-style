@@ -24,7 +24,7 @@ When the user says "new video", "next episode" or gives a topic:
 3. After approval, **run the whole pipeline without more questions** (section 8): lint → voice (primed + drift-checked) → word timeline → footage → `plan_v2.py` → stills check → full render → mix → `finish.sh`.
 4. **Deliver the upload kit** (section 10): final MP4, two thumbnails (A/B), title, full description with chapters, sources, credits and disclaimer, tags, pinned comment, upload settings.
 
-The current look is Style v3 "పల్లె పుస్తకం" (section 6): textbook illustration + notebook + phone + real-money scenes in one desk world, no subtitles, count-up numbers. The old dark editorial v2 look is retired. Use `templates/plan_example.py` + `templates/plan_example_rest.py` as the reference edit for a full 9-minute episode (copy them into the episode folder as `plan_v2.py` and `plan_v2_rest.py`; the first runs the second).
+The current look is Style v4 2D cartoon story (section 6): our own recurring cartoon cast acting out the money math with speech bubbles, close-up reactions, calculator/stamp props. v3 textbook/notebook is secondary; the old dark editorial v2 look is retired. Use `templates/plan_example.py` + `templates/plan_example_rest.py` as the reference edit for a full 9-minute episode (copy them into the episode folder as `plan_v2.py` and `plan_v2_rest.py`; the first runs the second).
 Required keys: ElevenLabs and OpenAI via the Vibecode proxy (built in). For stock **video**, ask the user once for `PEXELS_API_KEY` / `PIXABAY_API_KEY` in the ENV tab; without them use Wikimedia Commons photos (`commons_fetch.py`) with Ken Burns moves.
 
 ### 0.1 Topic secrecy (user rule)
@@ -277,7 +277,29 @@ If the keys are missing, ask the user to add them in the Vibecode ENV tab. **Nev
 
 ---
 
-## 6. Editing style v3: "పల్లె పుస్తకం" mix-and-match (current, Dec 19 2026)
+## 6. Editing style v4: 2D cartoon story (MAIN style from Dec 19 2026)
+
+The user's chosen look (reference: a Telugu land-price explainer they liked). Voice (Roger), script, research and music stay the same; the money math is told as a **village story with our own recurring cartoon characters**. Template: `templates/style_cartoon/` (README there explains how to make characters).
+
+**Look**
+- Flat 2D vector cartoon, bold even dark-brown outlines, flat cel shading, warm saturated colours, big round eyes. One bright painted background per location (sky gradient, palms, crop field, dirt path), panned slowly.
+- **Our own cast** (never copy another channel's characters): రాములు (farmer: white turban, cream kurta, green checked towel, white dhoti), the trader/dalari (mustard shirt, gold chain, pen behind ear, red account book), plus family/bank/officer as the topic needs. Reuse the same cast across episodes so viewers recognise them.
+- Characters talk: mouth-flap swap (talk variant shown over the head only via clip-path, ~8 Hz irregular), blinks every 2–4 s, squash-and-jump reactions, walk-ins with a step bob.
+
+**Grammar of a scene (cut every 2–4 s, like a comic)**
+1. Wide two-shot with a red year/place pill top-left ("2026 · ఆదిలాబాద్") and a yellow prop tag ("9 క్వింటాళ్లు").
+2. Speech bubbles (white, thick outline, tail to the speaker) carry the dialogue in Baloo Tammudu 2; key number in red. Short lines only; the narrator voice carries the rest (still no subtitles).
+3. Hard cut to a close-up reaction (shock/happy/worried bust), slow push-in, radiating shock lines, bouncing yellow "?" marks, sweat drop.
+4. Number moments as props in the story: a calculator phone in a cartoon hand typing the sum, sign boards, cheque/receipt, notes stack, red rubber-stamp slam ("దళారీ దెబ్బ!", "అమ్ముడుపోయింది") with a small camera shake.
+5. Between story beats: top-down field plots with character pins, simple bar/line charts on a notebook card, a map with pins, and a "రిపోర్ట్" card showing a real dated news line with a yellow highlight (source on screen).
+6. Every 60–90 s a real or AI cinematic breather clip (hands in soil, cotton picking, market) with a one-line Telugu lower-third; disclose realistic AI clips on upload.
+
+**Production**
+- Make characters once per series with `nb3.ts` + `nb3edit.ts` (talk, blink, emotion busts); keep them in Vibecode Storage (MEDIA.md) and reuse.
+- Deterministic render: paused Web Animations + `window.at(t)`; stills contact sheet before the full render.
+- Retention rules stay: hook with a tie/twist, subscribe ask with a reason ~1:30, like/share at the biggest payoff.
+
+## 6-alt. Editing style v3: "పల్లె పుస్తకం" textbook/notebook mix (secondary; use for a chapter or a special episode)
 
 The user replaced the dark-gold template (YouTube's "Inauthentic content / same template x100" risk). Voice (Roger), script rules, research and music stay the same; only the edit changes. Reference: `templates/style_v3/cotton_demo.html` (15 s cotton demo) + `render_v3.mjs`.
 
