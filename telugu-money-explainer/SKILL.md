@@ -309,6 +309,8 @@ Template: `templates/style_cartoon/short_goats_vs_chickens.html` (1080x1920, 71 
 - Reuse the cast (ramulu*, trader*, bust_shock) from Storage; only new props per topic (goat, hen, sick hen, tempo, goat-on-scale ≈ $0.36).
 - Background for 9:16: a vertical farmyard (sky top half, dirt ground bottom third); blur it behind cards.
 - Emoji (💬 👍 👆) render fine in the headless browser.
+- **User feedback (v2):** too much text looks bad. Only one stamp per Short (keep the strongest, e.g. "ఆగండి!"); no extra labels that the voice does not say (no "4 రెట్లు", "షాక్ అవుతారు", "కేవలం" pills); keep only the key numbers and short related labels. LIKE / SUBSCRIBE buttons are written in English (LIKE → LIKED ✓, SUBSCRIBE → SUBSCRIBED ✓).
+- **User feedback (v3): the CTA ending must never stack.** Show one beat at a time and fully remove the previous one: full-video card (centered, link pill inside it) → fade out → మేకలా?/కోళ్లా? cards → comment pill below with clear gap → both fade out → LIKE and SUBSCRIBE as two big centered buttons with ≥100 px gap, a hand taps each. Check stills at every CTA beat for overlaps before rendering.
 
 ## 6-alt. Editing style v3: "పల్లె పుస్తకం" textbook/notebook mix (secondary; use for a chapter or a special episode)
 

@@ -27,6 +27,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .stamp{position:absolute;font-weight:800;color:#d63c2f;border:12px solid #d63c2f;border-radius:24px;padding:22px 44px 4px;background:rgba(255,250,240,.95);white-space:nowrap}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:50}
 .cnt{font-variant-numeric:tabular-nums}
+#st3,#tw4,#lbl5,#st7,#m4,#keva,#shk,#as8{display:none!important}
 </style></head><body>
 
 <!-- S1 HOOK 0–7.7 -->
@@ -144,21 +145,21 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
   <div class="q" id="q8a" style="left:90px;top:700px">?</div><div class="q" id="q8b" style="left:860px;top:640px">?</div>
 </div></div>
 
-<!-- S9 CTA 57.9–71.07 -->
+<!-- S9 CTA 57.9–71.07 : one beat at a time -->
 <div class="shot" id="s9"><div class="cam" id="c9">
   <img class="bg blur" src="a/bg.jpg">
-  <div class="card" id="full" style="left:90px;top:230px;width:900px;height:520px;text-align:center;padding-top:26px">
-    <div style="font-size:56px;font-weight:800">ప్రతి రూపాయి లెక్కతో</div>
-    <div style="font-size:84px;font-weight:800;color:#d63c2f">పూర్తి వీడియో</div>
-    <div style="display:flex;justify-content:center;gap:40px;margin-top:6px"><img src="a/goat.png" style="width:150px"><img src="a/hen.png" style="width:140px"></div>
-    <div class="pill red" id="link" style="left:250px;top:420px;font-size:50px">కింద లింక్‌లో ↓</div></div>
-  <div class="abs" id="choice" style="left:90px;top:840px;width:900px;display:flex;justify-content:space-between">
-    <div class="card" style="position:relative;width:420px;height:400px;text-align:center"><img src="a/goat.png" style="width:280px;margin-top:20px"><div style="font-size:70px;font-weight:800">మేకలా?</div></div>
-    <div class="card" style="position:relative;width:420px;height:400px;text-align:center"><img src="a/hen.png" style="width:260px;margin-top:20px"><div style="font-size:70px;font-weight:800">కోళ్లా?</div></div></div>
-  <div class="pill wht" id="cmt" style="left:230px;top:1290px;font-size:58px">💬 కామెంట్‌లో చెప్పండి</div>
-  <div class="pill wht" id="like" style="left:110px;top:1440px;font-size:62px">👍 <span id="liket">లైక్</span></div>
-  <div class="pill red" id="sub" style="left:430px;top:1440px;font-size:54px"><span id="subt">సబ్‌స్క్రైబ్</span></div>
-  <div class="abs" id="hand" style="left:0;top:0;font-size:110px">👆</div>
+  <div class="card" id="full" style="left:120px;top:520px;width:840px;height:700px;text-align:center;padding-top:50px">
+    <div style="font-size:58px;font-weight:800">ప్రతి రూపాయి లెక్కతో</div>
+    <div style="font-size:96px;font-weight:800;color:#d63c2f;line-height:1.1">పూర్తి వీడియో</div>
+    <div style="display:flex;justify-content:center;gap:60px;margin-top:30px"><img src="a/goat.png" style="width:200px"><img src="a/hen.png" style="width:190px"></div>
+    <div class="pill red" id="link" style="position:relative;display:inline-block;margin-top:30px;font-size:54px">కింద లింక్‌లో ↓</div></div>
+  <div class="abs" id="choice" style="left:80px;top:480px;width:920px;display:flex;justify-content:space-between">
+    <div class="card" style="position:relative;width:430px;height:500px;text-align:center;padding-top:40px"><img src="a/goat.png" style="width:300px"><div style="font-size:76px;font-weight:800;margin-top:20px">మేకలా?</div></div>
+    <div class="card" style="position:relative;width:430px;height:500px;text-align:center;padding-top:40px"><img src="a/hen.png" style="width:280px"><div style="font-size:76px;font-weight:800;margin-top:20px">కోళ్లా?</div></div></div>
+  <div class="pill wht" id="cmt" style="left:50%;top:1080px;transform:translateX(-50%);font-size:60px">💬 కామెంట్‌లో చెప్పండి</div>
+  <div class="pill wht" id="like" style="left:240px;top:640px;width:600px;text-align:center;font-size:84px;padding:26px 0 14px">👍 <span id="liket">LIKE</span></div>
+  <div class="pill red" id="sub" style="left:240px;top:960px;width:600px;text-align:center;font-size:84px;padding:26px 0 14px"><span id="subt">SUBSCRIBE</span></div>
+  <div class="abs" id="hand" style="left:0;top:0;font-size:120px">👆</div>
 </div></div>
 <div id="flash"></div>
 
@@ -190,22 +191,22 @@ up("#p1",7.85);up("#p2",8.7);pop("#eq",9.2);
 // S2b
 A("#bust",[{scale:".88",translate:"0 40px"},{scale:"1",translate:"0 0"}],10.1,.3,BK);
 const L=$("#lines");for(let i=0;i<9;i++){const d=document.createElement("div");d.className="ln";const ang=-70+i*17.5,a=(ang-90)*Math.PI/180;d.style.left=(540+Math.cos(a)*470-7)+"px";d.style.top=(1080+Math.sin(a)*470-70)+"px";d.style.transform=`rotate(${ang}deg)`;L.appendChild(d);A(d,[{opacity:0},{opacity:1}],10.15+i*.02,.15);}
-slam("#shk",10.4);shake("#c2b",10.58);
+slam("#shk",10.4);
 // S3
 up("#gcard",12.2);C("#v43",4300,13.6,1.0);pop("#keva",14.6);
 up("#hcard",16.0);C("#v19",19000,18.4,1.1);A("#v19",[{scale:"1"},{scale:"1.12"},{scale:"1"}],19.5,.35,"ease-out","none");
 A("#gcard",[{opacity:1},{opacity:.55}],16.0,.4,EO,"forwards");
-slam("#st3",19.0);shake("#c3",19.18);
+slam("#st3",19.0);
 // S4
 up("#ram4",20.0);pop("#bub4",20.1);talk.push(["#ram4t",20.1,22.0]);blinks.push(["#ram4b",22.6]);
 slam("#wait4",21.6);shake("#c4",21.78);A("#bub4",[{opacity:1},{opacity:0}],21.6,.15,EO,"forwards");
-slam("#tw4",23.0);shake("#c4",23.18);
+slam("#tw4",23.0);
 // S5
 A("#tempo",[{translate:"900px 0"},{translate:"0 0"}],24.6,1.2,"cubic-bezier(.2,.7,.3,1)");
 for(let k=0;k<5;k++)A("#tempo",[{rotate:"0deg"},{rotate:"-1deg"},{rotate:"0deg"}],24.6+k*.24,.24,"linear","none");
 A("#tr5",[{translate:"-650px 0"},{translate:"0 0"}],25.4,.9,EO);for(let k=0;k<4;k++)A("#tr5",[{scale:"1 1"},{scale:"1 .97"},{scale:"1 1"}],25.4+k*.22,.22,"linear","none");
 pop("#bub5",26.85);talk.push(["#tr5t",26.85,28.65]);
-pop("#cash5",29.0);slam("#lbl5",29.6);shake("#c5",29.78);A("#bub5",[{opacity:1},{opacity:0}],29.5,.2,EO,"forwards");
+pop("#cash5",29.0);slam("#lbl5",29.6);A("#bub5",[{opacity:1},{opacity:0}],29.5,.2,EO,"forwards");
 // S6
 const GR=$("#grid");const dead=[17,19];for(let i=0;i<20;i++){const d=document.createElement("div");d.className="hen";d.style.left=(i%5)*172+"px";d.style.top=Math.floor(i/5)*160+"px";d.innerHTML=`<img src="a/hen.png"><img class="sick" src="a/sickhen.png" style="opacity:0"><svg class="x" viewBox="0 0 100 100"><path d="M15 15L85 85M85 15L15 85" stroke="#d63c2f" stroke-width="14" stroke-linecap="round"/></svg>`;GR.appendChild(d);pop(d,31.2+i*.035,.3);
  if(dead.includes(i)){const k=dead.indexOf(i);A(d.children[0],[{opacity:1},{opacity:0}],32.4+k*.35,.2,EO,"forwards");A(d.children[1],[{opacity:0},{opacity:1}],32.4+k*.35,.2);A(d.children[2],[{opacity:0,scale:"2"},{opacity:1,scale:"1"}],33.0+k*.3,.2,BK);A(d,[{opacity:1},{opacity:.55}],33.6,.4,EO,"forwards");}}
@@ -218,21 +219,23 @@ A("#plank",[{rotate:"0deg"},{rotate:"9deg"}],45.6,.6,"cubic-bezier(.5,0,.3,1.4)"
 A("#hpile",[{opacity:.5,scale:".7"},{opacity:1,scale:"1"}],38.6,1.8,EO);
 up("#eq7",41.4);A("#eq7",[{opacity:1},{opacity:0}],44.4,.3,EO,"forwards");
 A("#h139",[{translate:"200px -700px",opacity:0},{translate:"0 0",opacity:1}],45.1,.55,"cubic-bezier(.4,0,.6,1.3)");
-pop("#n139",44.8);slam("#st7",46.4);shake("#c7",46.58);
+pop("#n139",44.8);slam("#st7",46.4);
 // S8
 A("#gs",[{rotate:"-4deg"},{rotate:"4deg"},{rotate:"-2deg"},{rotate:"0deg"}],48.9,1.8,"ease-in-out");
 up("#kg",49.6);up("#c19",53.0);pop("#q8",54.0);bob("#q8",54.5);
 A("#as8",[{scale:"0",opacity:0},{scale:"1",opacity:1}],55.4,.35,BK);pop("#q8a",55.8);pop("#q8b",56.0);bob("#q8a",56.3);bob("#q8b",56.6);
 // S9
-up("#full",58.0);A("#link",[{translate:"0 0"},{translate:"0 18px"},{translate:"0 0"}],59.5,.6,"ease-in-out","none");A("#link",[{translate:"0 0"},{translate:"0 18px"},{translate:"0 0"}],60.6,.6,"ease-in-out","none");
-pop("#choice",62.1);A("#full",[{opacity:1},{opacity:.4}],62.1,.3,EO,"forwards");
-pop("#cmt",64.6);
-pop("#like",66.2);pop("#sub",67.2);
-A("#hand",[{translate:"700px 1700px",opacity:0},{translate:"270px 1490px",opacity:1}],67.6,.5,EO);
-A("#hand",[{translate:"270px 1490px"},{translate:"700px 1490px"}],68.9,.45,EO,"forwards");
-A("#like",[{scale:"1"},{scale:"1.15"},{scale:"1"}],68.1,.3,"ease-out","none");
-A("#sub",[{scale:"1"},{scale:"1.15"},{scale:"1"}],69.45,.3,"ease-out","none");
-const labels=[["#liket","లైక్","లైక్ ✓",68.15],["#subt","సబ్‌స్క్రైబ్","సబ్‌స్క్రైబ్డ్ ✓",69.5]];
+up("#full",58.0);A("#link",[{translate:"0 0"},{translate:"0 16px"},{translate:"0 0"}],59.6,.6,"ease-in-out","none");A("#link",[{translate:"0 0"},{translate:"0 16px"},{translate:"0 0"}],60.8,.6,"ease-in-out","none");
+A("#full",[{opacity:1,scale:"1"},{opacity:0,scale:".9"}],61.85,.25,EO,"forwards");
+up("#choice",62.1);up("#cmt",64.6);
+A("#choice",[{opacity:1,translate:"0 0"},{opacity:0,translate:"0 -120px"}],66.4,.3,EO,"forwards");
+A("#cmt",[{opacity:1},{opacity:0}],66.4,.3,EO,"forwards");
+up("#like",66.75);up("#sub",67.05);
+A("#hand",[{translate:"760px 1900px",opacity:0},{translate:"560px 760px",opacity:1}],67.4,.5,EO);
+A("#hand",[{translate:"560px 760px"},{translate:"560px 1080px"}],68.6,.4,EO,"forwards");
+A("#like",[{scale:"1"},{scale:"1.12"},{scale:"1"}],68.0,.3,"ease-out","none");
+A("#sub",[{scale:"1"},{scale:"1.12"},{scale:"1"}],69.1,.3,"ease-out","none");
+const labels=[["#liket","LIKE","LIKED ✓",68.05],["#subt","SUBSCRIBE","SUBSCRIBED ✓",69.15]];
 window.at=t=>{
   for(const a of document.getAnimations())a.currentTime=t*1000;
   for(const [s,a,b] of SH)$(s).style.opacity=(t>=a&&t<b)?1:0;
@@ -240,7 +243,7 @@ window.at=t=>{
   const bs=new Set(blinks.map(b=>b[0]));for(const s of bs)$(s).style.opacity=blinks.some(([x,a])=>x===s&&t>=a&&t<a+.12)?1:0;
   for(const c of counters){const x=Math.min(1,Math.max(0,(t-c.t)/c.d));c.el.textContent=c.pre+Math.round(c.from+(c.to-c.from)*(1-Math.pow(1-x,3))).toLocaleString("en-IN");}
   for(const [s,a,b,tt] of labels)$(s).textContent=t>=tt?b:a;
-  $("#sub").style.background=t>=69.5?"#6f6a64":"";
+  $("#sub").style.background=t>=69.15?"#6f6a64":"";
 };
 window.at(0);
 </script></body></html>
